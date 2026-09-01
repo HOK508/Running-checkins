@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>甲壳虫跑团｜2026 管理团队招新</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#172018;--muted:#697268;--paper:#f6f3eb;
+  --accent:#d94f35;--green:#4d6b50;--line:#d9d6cc;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+.hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(217,79,53,.18),transparent 30%),
+    linear-gradient(120deg,#f6f3eb 0%,#e9eee5 55%,#dfe8dc 100%);
+}
+.hero:before{
+  content:"";position:absolute;width:620px;height:620px;border-radius:50%;
+  border:1px solid rgba(77,107,80,.25);right:-190px;bottom:-240px;
+  box-shadow:0 0 0 60px rgba(77,107,80,.035),0 0 0 120px rgba(77,107,80,.025);
+}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--green);font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(48px,8vw,94px);line-height:.98;letter-spacing:-.06em;margin-bottom:25px}
+h1 span{color:var(--accent)}
+.hero-copy{font-size:20px;color:#485149;max-width:620px}
+.hero-copy b{color:var(--ink)}
+.cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{padding:13px 22px;border:1px solid var(--ink);border-radius:999px;font-weight:700}
+.btn.primary{background:var(--ink);color:#fff}
+.hero-card{
+  min-height:470px;border-radius:34px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#36523d,#18231b);
+  color:white;padding:30px;display:flex;align-items:flex-end;
+  box-shadow:0 24px 60px rgba(30,45,34,.2);
+}
+.hero-card:before,.hero-card:after{
+  content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+}
+.hero-card:before{width:390px;height:390px;right:-130px;top:-120px}
+.hero-card:after{width:250px;height:250px;left:-120px;bottom:-100px}
+.runner{
+  position:absolute;right:34px;top:34px;font-size:110px;transform:rotate(-8deg);
+  opacity:.92;
+}
+.hero-card-content{position:relative;z-index:2}
+.hero-card .year{font-size:78px;font-weight:900;line-height:1;color:#e8efe5}
+.hero-card p{font-size:18px;color:#d8e2d8;margin-top:12px}
+.section{padding:110px 0}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:45px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:800}
+h2{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.04em;margin-top:8px}
+.section-intro{max-width:500px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:28px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat strong{font-size:44px;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:14px}
+.activities{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.activity{
+  min-height:300px;border-radius:28px;padding:30px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.activity:nth-child(1){background:linear-gradient(145deg,#dfe8dc,#aabca8)}
+.activity:nth-child(2){background:linear-gradient(145deg,#e9d6bd,#c99068)}
+.activity:nth-child(3){background:linear-gradient(145deg,#d7dce0,#8e9ba1);grid-column:1/-1;min-height:250px}
+.activity .num{position:absolute;right:25px;top:18px;font-size:72px;font-weight:900;opacity:.13}
+.activity h3{font-size:30px;margin-bottom:5px}
+.activity p{max-width:620px;color:#38423a}
+.departments{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dept{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;transition:.25s}
+.dept:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,30,22,.08)}
+.dept-icon{font-size:34px}
+.dept h3{font-size:27px;margin:12px 0 7px}
+.dept .tag{display:inline-block;background:#eef1eb;color:var(--green);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin-bottom:15px}
+.dept ul{list-style:none;color:var(--muted)}
+.dept li{padding:5px 0}
+.dept li:before{content:"→";color:var(--accent);margin-right:8px;font-weight:700}
+.quote{
+  padding:90px 30px;text-align:center;border-radius:34px;
+  background:#172018;color:#f4f2e9;
+}
+.quote p{font-size:clamp(30px,5vw,58px);line-height:1.25;letter-spacing:-.035em;max-width:900px;margin:auto}
+.quote small{display:block;margin-top:24px;color:#aeb8ae;letter-spacing:.12em}
+.join{
+  background:linear-gradient(135deg,#d94f35,#a93c29);color:#fff;border-radius:34px;
+  padding:65px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;
+}
+.join h2{font-size:48px}
+.join p{margin-top:10px;color:#ffe7e1}
+.qr{
+  width:170px;height:170px;background:#fff;color:#222;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:800;padding:18px;
+}
+footer{padding:35px 0 55px;color:#7a817a;font-size:13px;display:flex;justify-content:space-between}
+@media(max-width:800px){
+  .hero{padding:70px 0}
+  .hero-inner,.activities{grid-template-columns:1fr}
+  .hero-card{min-height:330px}
+  .section{padding:75px 0}
+  .section-head{display:block}
+  .section-intro{margin-top:18px}
+  .departments{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:0}
+  .activity:nth-child(3){grid-column:auto}
+  .join{grid-template-columns:1fr;padding:40px 28px}
+  .join h2{font-size:38px}
+  footer{display:block}
+  footer span{display:block;margin-top:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="kicker">2026 Beetle Running Club · Recruitment</div>
+      <h1>不止奔跑，<br><span>更要并肩做点事。</span></h1>
+      <p class="hero-copy">
+        这个秋天，甲壳虫跑团正在寻找新的<strong>管理团队成员</strong>。
+        不需要你一开始什么都会，只要认真、热忱、愿意成长，
+        就能在这里找到自己的位置。
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#departments">认识三个部门 ↓</a>
+        <a class="btn" href="#join">加入甲壳虫 →</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="runner">🏃</div>
+      <div class="hero-card-content">
+        <div class="year">2026</div>
+        <h2>甲壳虫跑团</h2>
+        <p>一起跑 · 一起玩 · 一起成长</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">WHO WE ARE</div>
+        <h2>一群人，<br>一起把热爱做成日常。</h2>
+      </div>
+      <p class="section-intro">
+        我们不只是一个“跑步打卡群”。从日常夜跑、户外徒步，
+        到全国高校赛事，甲壳虫希望让热爱运动的人找到伙伴，
+        也让愿意做事的人拥有真正参与团队的机会。
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>53</strong><span>2025 高百全国总决赛名次</span></div>
+      <div class="stat"><strong>3</strong><span>管理团队核心部门</span></div>
+      <div class="stat"><strong>∞</strong><span>属于青春的追风时光</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">WHAT WE DO</div>
+        <h2>不只在跑道上。</h2>
+      </div>
+      <p class="section-intro">把校园、山野和赛场，都变成青春的地图。</p>
+    </div>
+
+    <div class="activities">
+      <article class="activity">
+        <div class="num">01</div>
+        <h3>日常跑步打卡</h3>
+        <p>夜跑、慢跑、随心锻炼。智能群管家记录每一次坚持，让一个人的自律变成一群人的陪伴。</p>
+      </article>
+      <article class="activity">
+        <div class="num">02</div>
+        <h3>户外山野活动</h3>
+        <p>西湖标毅、九溪徒步、山野越野。走出教室和操场，去吹风、去看山野。</p>
+      </article>
+      <article class="activity">
+        <div class="num">03</div>
+        <h3>全国赛事 · 以赛促练</h3>
+        <p>城市马拉松、高校百英里接力赛……2025 年，我们首次闯入高百全国总决赛，并取得全国第 53 名。新的赛季，等新的伙伴一起出发。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="departments">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">JOIN THE TEAM</div>
+        <h2>三大部门，<br>总有一个适合你。</h2>
+      </div>
+      <p class="section-intro">
+        不要求你“全能”。我们更看重责任心、执行力和愿意一起把事情做好的态度。
+      </p>
+    </div>
+
+    <div class="departments">
+      <article class="dept">
+        <div class="dept-icon">📣</div>
+        <h3>宣传部</h3>
+        <span class="tag">让每一次奔跑，都被看见</span>
+        <ul>
+          <li>推文与活动文案</li>
+          <li>海报与视觉设计</li>
+          <li>摄影、视频与活动纪实</li>
+          <li>跑团新媒体宣传</li>
+        </ul>
+      </article>
+
+      <article class="dept">
+        <div class="dept-icon">🧭</div>
+        <h3>组织部</h3>
+        <span class="tag">让每一次活动，都顺利发生</span>
+        <ul>
+          <li>例跑、徒步、赛事策划</li>
+          <li>活动流程与人员统筹</li>
+          <li>现场组织与执行</li>
+          <li>突发情况协调与处理</li>
+        </ul>
+      </article>
+
+      <article class="dept">
+        <div class="dept-icon">🗂️</div>
+        <h3>办公室</h3>
+        <span class="tag">让每一份热爱，都有可靠后盾</span>
+        <ul>
+          <li>社团日常事务</li>
+          <li>物资管理与资料归档</li>
+          <li>活动报备</li>
+          <li>部门间沟通与协调</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="quote">
+      <p>“不会没关系，可以学。<br>没经验没关系，可以从第一次开始。”</p>
+      <small>WE CARE MORE ABOUT YOUR ATTITUDE THAN YOUR EXPERIENCE.</small>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="join" style="padding-top:20px">
+  <div class="wrap">
+    <div class="join">
+      <div>
+        <div class="eyebrow" style="color:#ffd5cc">2026 AUTUMN RECRUITMENT</div>
+        <h2>下一段故事，<br>等你一起写。</h2>
+        <p>甲壳虫跑团管理团队 · 宣传部 · 组织部 · 办公室</p>
+      </div>
+      <div class="qr">扫码报名<br>加入甲壳虫<br>管理团队</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div>甲壳虫跑团 · 杭州电子科技大学</div>
+  <span>青春的答案，藏在每一次迈步里。</span>
+</footer>
+
+</body>
+</html>
