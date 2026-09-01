@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<title>甲壳虫跑团｜2026 管理团队招新</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+:root{
+  --bg:#080b09;
+  --bg2:#0e130f;
+  --card:#121812;
+  --paper:#f1f3e9;
+  --text:#f4f6ef;
+  --muted:#929a91;
+  --green:#c4ef88;
+  --green2:#77d36b;
+  --orange:#ff6546;
+  --yellow:#efff75;
+  --line:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:"Noto Sans SC",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.7;overflow-x:hidden;cursor:none;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;width:480px;height:480px;border-radius:50%;background:rgba(119,211,107,.07);filter:blur(90px);pointer-events:none;z-index:-1;transform:translate(-50%,-50%)}
+
+.cursor{width:10px;height:10px;background:var(--yellow);border-radius:50%;position:fixed;z-index:1001;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(239,255,117,.75);border-radius:50%;position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);transition:.2s}
+
+.nav{
+  position:fixed;top:0;left:0;width:100%;height:72px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;z-index:500;
+  transition:.35s;border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(8,11,9,.78);backdrop-filter:blur(18px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900}
+.logo-mark{width:34px;height:34px;border:2px solid var(--green);border-radius:50%;position:relative}
+.logo-mark:before{content:"";position:absolute;left:5px;right:5px;top:14px;height:2px;background:var(--green);transform:rotate(-28deg)}
+.logo-mark:after{content:"";position:absolute;width:8px;height:8px;background:var(--orange);border-radius:50%;right:2px;top:2px}
+.nav-links{display:flex;gap:27px;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.nav-links a:hover{color:var(--green)}
+
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-grid{
+  position:absolute;inset:0;opacity:.17;
+  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent);
+}
+.hero-orb{position:absolute;width:650px;height:650px;right:-190px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(196,239,136,.17),transparent 65%);animation:float 8s ease-in-out infinite}
+.hero-inner{width:min(1220px,90%);margin:auto;position:relative;z-index:2}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--green);font-weight:800;margin-bottom:22px;opacity:0;animation:up .8s .1s forwards}
+.hero h1{font-size:clamp(60px,10vw,150px);line-height:.96;letter-spacing:-.08em;font-weight:900;max-width:1050px;opacity:0;animation:up .9s .25s forwards}
+.hero h1 .orange{color:var(--orange)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(244,246,239,.62)}
+.hero-desc{max-width:650px;color:var(--muted);font-size:16px;line-height:1.95;margin-top:35px;opacity:0;animation:up .9s .45s forwards}
+.hero-actions{display:flex;gap:13px;margin-top:30px;opacity:0;animation:up .9s .65s forwards}
+.btn{border:1px solid var(--line);border-radius:999px;padding:13px 22px;font-size:13px;font-weight:800;transition:.35s}
+.btn.primary{background:var(--green);color:#0a0d09;border-color:var(--green)}
+.btn:hover{transform:translateY(-4px)}
+.btn.primary:hover{box-shadow:0 18px 45px rgba(196,239,136,.18)}
+.hero-meta{position:absolute;left:5%;right:5%;bottom:30px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.16em}
+.route{position:absolute;right:5%;bottom:13%;width:390px;height:180px;opacity:.6}
+.route svg{width:100%;height:100%;overflow:visible}
+.route path{fill:none;stroke:var(--green);stroke-width:1.5;stroke-dasharray:8 10;animation:dash 11s linear infinite}
+.route circle{fill:var(--orange);filter:drop-shadow(0 0 10px rgba(255,101,70,.8))}
+
+.container{width:min(1200px,90%);margin:auto}
+.section{padding:125px 0}
+.label{font-size:11px;letter-spacing:.22em;color:var(--orange);font-weight:900;margin-bottom:14px}
+.title{font-size:clamp(42px,6vw,76px);line-height:1.03;letter-spacing:-.06em;font-weight:900}
+.desc{max-width:600px;color:var(--muted);margin-top:23px;line-height:1.95}
+.reveal{opacity:0;transform:translateY(42px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.active{opacity:1;transform:none}
+
+.intro-grid{display:grid;grid-template-columns:1fr .9fr;gap:60px;align-items:end}
+.year-big{font-family:Inter,sans-serif;font-size:clamp(80px,13vw,170px);line-height:.8;font-weight:900;letter-spacing:-.09em;color:transparent;-webkit-text-stroke:1px rgba(196,239,136,.5)}
+.year-big span{color:var(--green);-webkit-text-stroke:0}
+.stats{margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 22px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat-num{font-family:Inter,sans-serif;font-size:54px;line-height:1;font-weight:900;color:var(--green);letter-spacing:-.06em}
+.stat-label{font-size:12px;color:var(--muted);margin-top:11px}
+
+.section-dark{background:#0d120e}
+.activity-grid{margin-top:65px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.activity{
+  min-height:350px;border:1px solid var(--line);border-radius:30px;padding:30px;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  transition:.5s;
+}
+.activity:hover{transform:translateY(-8px);border-color:rgba(196,239,136,.4)}
+.activity:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-130px;top:-130px;background:rgba(196,239,136,.06)}
+.activity:nth-child(2):after{background:rgba(255,101,70,.07)}
+.activity:nth-child(3):after{background:rgba(239,255,117,.06)}
+.activity:nth-child(4):after{background:rgba(196,239,136,.06)}
+.activity:nth-child(3),
+.activity:nth-child(4){grid-column:1/-1;min-height:300px}
+.photo-slot-carousel{display:flex;height:100%;animation:slideImagesLoop 20s cubic-bezier(.4,0,.2,1) infinite}
+.photo-slot-carousel.carousel-5items{animation:slideImages5Loop 28s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes slideImagesLoop{
+  0%, 5% {transform:translateX(0)}
+  20%, 25% {transform:translateX(-100%)}
+  40%, 45% {transform:translateX(-200%)}
+  60%, 65% {transform:translateX(-300%)}
+  80%, 100% {transform:translateX(-300%)}
+}
+@keyframes slideImages5Loop{
+  0%, 3.5% {transform:translateX(0)}
+  15%, 18.5% {transform:translateX(-100%)}
+  30%, 33.5% {transform:translateX(-200%)}
+  45%, 48.5% {transform:translateX(-300%)}
+  60%, 63.5% {transform:translateX(-400%)}
+  75%, 100% {transform:translateX(-500%)}
+}
+.photo-slot-item{flex:0 0 100%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(196,239,136,.10),rgba(255,101,70,.08)),radial-gradient(circle at top left,rgba(255,255,255,.15),transparent 40%);overflow:hidden}
+.photo-slot-item img{width:100%;height:100%;object-fit:cover;display:block}
+.activity-no{position:absolute;right:27px;top:20px;font:900 90px/1 Inter;color:rgba(255,255,255,.035)}
+.activity-icon{font-size:46px;margin-bottom:auto}
+.activity h3{font-size:31px;line-height:1.2}
+.activity p{color:var(--muted);font-size:14px;margin-top:8px;max-width:690px}
+
+.event-strip{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:#adb5aa}
+
+.departments{margin-top:65px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dept{
+  min-height:490px;background:var(--card);border:1px solid var(--line);border-radius:30px;
+  padding:30px;position:relative;overflow:hidden;transition:.5s;
+}
+.dept:hover{transform:translateY(-10px);border-color:rgba(196,239,136,.45)}
+.dept:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-120px;top:-110px;background:rgba(196,239,136,.08);transition:.6s}
+.dept:hover:before{transform:scale(2)}
+.dept-no{font:700 11px Inter;letter-spacing:.16em;color:var(--muted)}
+.dept-icon{font-size:53px;margin-top:32px}
+.dept h3{font-size:38px;line-height:1.15;margin-top:18px}
+.dept-slogan{color:var(--green);font-size:13px;margin:6px 0 25px}
+.dept-list{list-style:none;color:var(--muted);font-size:13px}
+.dept-list li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.dept-list li:before{content:"→";color:var(--orange);margin-right:9px}
+.dept-bottom{position:absolute;bottom:25px;color:#667064;font:700 10px Inter;letter-spacing:.1em}
+
+.leader-scroll{margin-top:46px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:rgba(196,239,136,.4) transparent}
+.leader-track{display:flex;gap:18px;min-width:max-content}
+.leader-card{flex:0 0 320px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:26px;padding:18px;position:relative;overflow:hidden;min-height:420px}
+.leader-card:before{content:"";position:absolute;inset:auto -50px -80px auto;width:190px;height:190px;border-radius:50%;background:rgba(196,239,136,.06)}
+.leader-photo{position:relative;width:100%;height:240px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(196,239,136,.10),rgba(255,101,70,.08)),radial-gradient(circle at top left,rgba(255,255,255,.15),transparent 40%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.leader-photo:before{content:"PHOTO";font:900 12px Inter;letter-spacing:.26em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.leader-role{font:800 10px Inter;letter-spacing:.18em;color:var(--green);text-transform:uppercase;margin-top:18px}
+.leader-name{font-size:30px;line-height:1.15;letter-spacing:-.05em;margin-top:12px}
+.leader-text{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.9}
+
+.quiz-wrap{margin-top:75px;background:var(--paper);color:#101510;border-radius:35px;padding:55px}
+.quiz-label{font:900 11px Inter;letter-spacing:.2em;color:#68805c}
+.quiz-title{font-size:clamp(35px,5vw,60px);line-height:1.08;letter-spacing:-.05em;font-weight:900;margin:9px 0 30px}
+.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quiz-btn{background:white;border:1px solid #d9ded4;border-radius:18px;padding:20px;text-align:left;cursor:pointer;transition:.3s;color:#101510}
+.quiz-btn:hover{transform:translateY(-5px);border-color:#7b9b70}
+.quiz-result{display:none;margin-top:25px;background:#dfe9d8;border-radius:20px;padding:23px}
+.quiz-result.show{display:block;animation:up .5s}
+.result-title{font-size:27px;font-weight:900}
+.result-text{color:#566053;margin-top:5px}
+
+.timeline{margin-top:70px;border-left:1px solid var(--line);padding-left:42px}
+.timeline-item{position:relative;padding-bottom:58px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item:before{content:"";position:absolute;left:-48px;top:8px;width:11px;height:11px;background:var(--orange);border-radius:50%;box-shadow:0 0 20px rgba(255,101,70,.55)}
+.timeline-tag{font:800 11px Inter;color:var(--green);letter-spacing:.18em}
+.timeline h3{font-size:30px;margin:6px 0}
+.timeline p{color:var(--muted);max-width:760px}
+
+.quote{padding:120px 0}
+.quote-text{font-size:clamp(38px,6.5vw,82px);line-height:1.16;letter-spacing:-.065em;font-weight:900}
+.quote-text span{color:var(--orange)}
+
+.cta{padding:0 0 120px}
+.cta-box{
+  min-height:500px;border-radius:38px;padding:60px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 82% 18%,rgba(196,239,136,.2),transparent 30%),linear-gradient(135deg,#29382a,#101510);
+  border:1px solid rgba(196,239,136,.23);display:flex;flex-direction:column;justify-content:center;
+}
+.join-wrap{display:flex;flex-direction:column;align-items:center;gap:28px}
+.cta-box h2{font-size:clamp(55px,8vw,105px);line-height:1.03;letter-spacing:-.07em;font-weight:900;max-width:850px;order:1}
+.cta-box p{color:#abb6aa;margin-top:23px}
+.cta-btn{width:max-content;margin-top:42px;padding:16px 28px;border-radius:999px;background:var(--green);color:#0a0d09;font-weight:900;transition:.3s;display:inline-flex;align-items:center;justify-content:center}
+.cta-btn:hover{transform:scale(1.05);box-shadow:0 18px 50px rgba(196,239,136,.18)}
+.cta-decor{position:absolute;right:5%;bottom:-45px;font-size:210px;opacity:.11;transform:rotate(-10deg)}
+.photo-slot{
+  position:relative;display:block;width:100%;height:280px;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(196,239,136,.10),rgba(255,101,70,.08)),radial-gradient(circle at top left,rgba(255,255,255,.15),transparent 40%);
+  overflow:hidden;margin-bottom:22px
+}
+.photo-slot:before{content:"PHOTO";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:900 12px Inter;letter-spacing:.26em;color:rgba(255,255,255,.55);text-transform:uppercase;z-index:-1}
+.photo-slot--small{height:240px}
+.photo-slot--story{height:320px}
+.join-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(196,239,136,.22);
+  border-radius:28px;padding:24px;backdrop-filter:blur(4px);order:2
+}
+.qr-box{
+  background:#f7f8f3;border-radius:22px;padding:18px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.18)
+}
+.qr-box img{width:150px;height:150px;display:block;border-radius:12px;object-fit:cover}
+.group-row{margin-top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.group-row span{color:#c7cec4;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.group-row strong{font-size:clamp(24px,3vw,36px);letter-spacing:-.05em;color:var(--green)}
+
+footer{border-top:1px solid var(--line);padding:32px 5%;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.06em}
+
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(24px)}}
+@keyframes dash{to{stroke-dashoffset:-400}}
+
+@media(max-width:820px){
+  body{cursor:auto}
+  .cursor,.cursor-ring{display:none}
+  .nav{height:64px}
+  .nav-links{display:none}
+  .hero{min-height:850px}
+  .hero h1{font-size:60px}
+  .hero-desc{font-size:14px}
+  .hero-meta{display:none}
+  .route{width:270px;right:-35px;bottom:75px;opacity:.25}
+  .section{padding:90px 0}
+  .intro-grid{grid-template-columns:1fr;gap:35px}
+  .year-big{font-size:90px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid var(--line)}
+  .stat:nth-child(2){border-right:0}
+  .activity-grid{grid-template-columns:1fr}
+  .activity:nth-child(3),
+  .activity:nth-child(4){grid-column:auto}
+  .departments{grid-template-columns:1fr}
+  .quiz-wrap{padding:35px 23px}
+  .quiz-options{grid-template-columns:1fr}
+  .cta-box{padding:42px 27px;min-height:500px}
+  .cta-decor{font-size:125px}
+  footer{display:block;line-height:2.2}
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="glow" id="glow"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#">
+    <div class="logo-mark"></div>
+    甲壳虫跑团
+  </a>
+  <div class="nav-links">
+    <a href="#story">STORY</a>
+    <a href="#life">LIFE</a>
+    <a href="#team">TEAM</a>
+    <a href="#join">JOIN</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-inner">
+    <div class="kicker">RUNNING CLUB · 2016—2026</div>
+
+    <h1>
+      十年，<br>
+      一直在<span class="orange">跑。</span><br>
+      <span class="outline">下一棒，</span><br>
+      交给你。
+    </h1>
+
+    <p class="hero-desc">
+      杭州电子科技大学甲壳虫跑团成立于 2016 年。
+      十年来，我们从校园跑道出发，跑向西湖山野，也跑向全国赛场。
+      <strong>2026 秋季，我们正在寻找新的管理团队成员。</strong>
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="#team">认识三个部门 →</a>
+      <a class="btn" href="#join">加入甲壳虫</a>
+    </div>
+  </div>
+
+  <div class="route">
+    <svg viewBox="0 0 390 180">
+      <path d="M5,145 C55,30 105,165 165,88 S275,15 380,70"></path>
+      <circle cx="380" cy="70" r="5"></circle>
+    </svg>
+  </div>
+
+  <div class="hero-meta">
+    <span>SCROLL TO EXPLORE</span>
+    <span>RUN · CREATE · GROW</span>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="story">
+  <div class="container">
+    <div class="intro-grid">
+      <div>
+        <div class="label reveal">01 / OUR STORY</div>
+        <h2 class="title reveal">不是一场短跑，<br>而是一场接力。</h2>
+        <p class="desc reveal">
+          从 2016 年注册成立，到今天的甲壳虫跑团，
+          一代代跑者把热爱交到下一代手里。
+          现在，这一棒轮到新的你。
+        </p>
+      </div>
+
+      <div class="year-big reveal">
+        20<span>16</span><br>
+        → 26
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="stat-num counter" data-target="10">0</div>
+        <div class="stat-label">成立至今 · 十年传承</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num counter" data-target="53">0</div>
+        <div class="stat-label">2025 高百全国总决赛名次</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num counter" data-target="3">0</div>
+        <div class="stat-label">管理团队核心部门</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">属于青春的追风时光</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="life">
+  <div class="container">
+    <div class="label reveal">02 / RUNNING LIFE</div>
+    <h2 class="title reveal">我们的生活，<br>不止在跑道上。</h2>
+    <p class="desc reveal">
+      这里有固定的例跑，也有说走就走的山野；
+      有一起训练的伙伴，也有并肩站上全国赛场的队友。
+    </p>
+
+    <div class="activity-grid">
+      <article class="activity reveal">
+        <div class="photo-slot photo-slot--small">
+          <div class="photo-slot-carousel">
+            <div class="photo-slot-item"><img src="./image/3.jpeg" alt="活动1"></div>
+            <div class="photo-slot-item"><img src="./image/4.jpeg" alt="活动2"></div>
+            <div class="photo-slot-item"><img src="./image/5.jpeg" alt="活动3"></div>
+            <div class="photo-slot-item"><img src="./image/3.jpeg" alt="活动1"></div>
+          </div>
+        </div>
+        <div class="activity-no">01</div>
+        <div class="activity-icon">🏃</div>
+        <h3>每周 · 校园例跑</h3>
+        <p>固定例跑，长距离慢跑。一起出发、一起完成，让坚持不再孤单。</p>
+        <div class="event-strip">
+          <span class="chip">操场</span>
+          <span class="chip">LSD</span>
+        </div>
+      </article>
+
+      <article class="activity reveal">
+        <div class="photo-slot photo-slot--small">
+          <div class="photo-slot-carousel carousel-5items">
+            <div class="photo-slot-item"><img src="./image/6.jpeg" alt="西湖1"></div>
+            <div class="photo-slot-item"><img src="./image/7.jpeg" alt="西湖2"></div>
+            <div class="photo-slot-item"><img src="./image/8.jpeg" alt="西湖3"></div>
+            <div class="photo-slot-item"><img src="./image/9.jpeg" alt="西湖4"></div>
+            <div class="photo-slot-item"><img src="./image/10.jpeg" alt="西湖5"></div>
+            <div class="photo-slot-item"><img src="./image/6.jpeg" alt="西湖1"></div>
+          </div>
+        </div>
+        <div class="activity-no">02</div>
+        <div class="activity-icon">🌲</div>
+        <h3>西湖群山 · 九溪毅行</h3>
+        <p>每学期一次户外探索。走进西湖群山、九溪山林，在自然里感受奔跑和徒步的快乐。</p>
+        <div class="event-strip">
+          <span class="chip">西湖群山</span>
+          <span class="chip">九溪</span>
+          <span class="chip">户外探索</span>
+        </div>
+      </article>
+
+      <article class="activity reveal">
+        <div class="photo-slot">
+          <div class="photo-slot-carousel carousel-5items">
+            <div class="photo-slot-item"><img src="./image/11.jpeg" alt="赛事1"></div>
+            <div class="photo-slot-item"><img src="./image/12.jpeg" alt="赛事2"></div>
+            <div class="photo-slot-item"><img src="./image/13.jpeg" alt="赛事3"></div>
+            <div class="photo-slot-item"><img src="./image/14.jpeg" alt="赛事4"></div>
+            <div class="photo-slot-item"><img src="./image/15.jpeg" alt="赛事5"></div>
+            <div class="photo-slot-item"><img src="./image/11.jpeg" alt="赛事1"></div>
+          </div>
+        </div>
+        <div class="activity-no">03</div>
+        <div class="activity-icon">🏆</div>
+        <h3>高校百英里 · 马拉松 · 赛事集结</h3>
+        <p>
+          集体报名高校百英里接力赛、各类马拉松及跑步赛事。
+          2025 年，我们首次闯入高百全国总决赛，并取得全国第 53 名。
+          2026 年，我们首次参加接力长城联赛，以男子组第三名的成绩顺利拿到厦门站入场券。
+          新的赛季，继续向更大的赛场出发。
+        </p>
+        <div class="event-strip">
+          <span class="chip">高百接力赛</span>
+          <span class="chip">接力长城联赛</span>
+          <span class="chip">品牌赞助名额</span>
+          <span class="chip">全国赛事</span>
+        </div>
+      </article>
+
+      <article class="activity reveal">
+        <div class="photo-slot">
+          <div class="photo-slot-carousel carousel-5items">
+            <div class="photo-slot-item"><img src="./image/16.jpeg" alt="品牌1"></div>
+            <div class="photo-slot-item"><img src="./image/17.jpg" alt="品牌2"></div>
+            <div class="photo-slot-item"><img src="./image/18.jpeg" alt="品牌3"></div>
+            <div class="photo-slot-item"><img src="./image/19.jpeg" alt="品牌4"></div>
+            <div class="photo-slot-item"><img src="./image/20.jpg" alt="品牌5"></div>
+            <div class="photo-slot-item"><img src="./image/16.jpeg" alt="品牌1"></div>
+          </div>
+        </div>
+        <div class="activity-no">04</div>
+        <div class="activity-icon">⭐</div>
+        <h3>品牌活动 · 合作赞助</h3>
+        <p>与知名品牌合作，为跑团成员带来专属优惠和体验。每一次合作都是对我们热爱的认可和支持。</p>
+        <div class="event-strip">
+          <span class="chip">品牌合作</span>
+          <span class="chip">会员权益</span>
+          <span class="chip">独家体验</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="container">
+    <div class="label reveal">03 / THE TEAM</div>
+    <h2 class="title reveal">团队核心介绍</h2>
+    <p class="desc reveal">
+      用热爱把每一个人凝聚在一起
+    </p>
+
+    <div class="leader-scroll reveal">
+      <div class="leader-track">
+        <article class="leader-card">
+          <div class="leader-photo"></div>
+          <div class="leader-role">团长</div>
+          <div class="leader-name">朱浩扬</div>
+          <p class="leader-text">写一段介绍</p>
+        </article>
+
+        <article class="leader-card">
+          <div class="leader-photo"></div>
+          <div class="leader-role">副团长</div>
+          <div class="leader-name">刘志</div>
+          <p class="leader-text">写一段介绍</p>
+        </article>
+
+        <article class="leader-card">
+          <div class="leader-photo"></div>
+          <div class="leader-role">办公室部长</div>
+          <div class="leader-name">许佳玲</div>
+          <p class="leader-text">写一段介绍</p>
+        </article>
+
+        <article class="leader-card">
+          <div class="leader-photo"></div>
+          <div class="leader-role">组织部部长</div>
+          <div class="leader-name">吴梓霆</div>
+          <p class="leader-text">写一段介绍</p>
+        </article>
+
+        <article class="leader-card">
+          <div class="leader-photo"></div>
+          <div class="leader-role">宣传部部长</div>
+          <div class="leader-name">曹舒茗</div>
+          <p class="leader-text">写一段介绍</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="desc reveal" style="margin-top: 30px;">
+      以下是三个核心部门的工作分配
+    </p>
+
+    <div class="departments">
+      <article class="dept reveal">
+        <div class="dept-no">01 / OPERATION</div>
+        <div class="dept-icon">🗂️</div>
+        <h3>办公室</h3>
+        <div class="dept-slogan">让每一份热爱，都有可靠后盾。</div>
+        <ul class="dept-list">
+          <li>跑团日常事务</li>
+          <li>活动策划协助</li>
+          <li>物资与资料管理</li>
+          <li>活动报备</li>
+          <li>部门沟通与协调</li>
+        </ul>
+        <div class="dept-bottom">ORGANIZE · SUPPORT · CONNECT</div>
+      </article>
+
+      <article class="dept reveal">
+        <div class="dept-no">02 / EVENT</div>
+        <div class="dept-icon">🧭</div>
+        <h3>组织部</h3>
+        <div class="dept-slogan">让每一次活动，都真正发生。</div>
+        <ul class="dept-list">
+          <li>校园例跑策划</li>
+          <li>徒步、户外活动策划</li>
+          <li>赛事组织与统筹</li>
+          <li>执行方案与流程设计</li>
+          <li>活动现场执行</li>
+        </ul>
+        <div class="dept-bottom">PLAN · ORGANIZE · EXECUTE</div>
+      </article>
+
+      <article class="dept reveal">
+        <div class="dept-no">03 / MEDIA</div>
+        <div class="dept-icon">📣</div>
+        <h3>宣传部</h3>
+        <div class="dept-slogan">让每一次奔跑，都被看见。</div>
+        <ul class="dept-list">
+          <li>活动宣传与推文</li>
+          <li>海报、视觉设计</li>
+          <li>照片、视频记录</li>
+          <li>新媒体运营</li>
+          <li>外部联络与品牌沟通</li>
+        </ul>
+        <div class="dept-bottom">WRITE · DESIGN · RECORD</div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="label reveal">04 / MORE THAN RUNNING</div>
+    <h2 class="title reveal">每一次活动，<br>都是一段故事。</h2>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-tag">EVERY FRIDAY</div>
+        <h3>校园例跑</h3>
+        <p>固定时间、固定伙伴。从一次慢跑开始，让运动成为大学生活的一部分。</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-tag">EVERY SEMESTER</div>
+        <h3>户外探索</h3>
+        <p>每学期约两次，西湖群山、九溪毅行等路线，去山野里换换空气。</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-tag">SPECIAL EVENTS</div>
+        <h3>趣味拓展</h3>
+        <p>跑步知识分享、配速训练营、品牌赞助测试赛……跑步之外，还有更多有意思的事情。</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-tag">2025 · NATIONAL FINAL</div>
+        <h3>全国第 53 名</h3>
+        <p>首次闯入高校百英里全国总决赛，在全国高校强队中并肩作战，跑出属于杭电甲壳虫的高光。</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-tag">2026 · NEXT</div>
+        <h3>下一棒，交给你。</h3>
+        <p>新的赛季已经开始。新的故事，需要新的伙伴一起写下去。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="container">
+    <div class="quote-text reveal">
+      不必追赶别人的速度。<br>
+      只需 <span>超越昨天的自己。</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-decor">🪲</div>
+      <div class="label">2026 AUTUMN RECRUITMENT</div>
+      <h2 style="display:flex; gap:0.25em; flex-wrap:wrap; align-items:baseline; justify-content:center;">
+        <span>甲壳虫跑团</span>
+        <span>欢迎你</span>
+      </h2>
+
+      <div class="join-card" style="margin:20px 0 0 0;">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fqr.dingtalk.com%2Faction%2Fjoingroup%3Fcode%3Dv1%2Ck1%2CxvvvsO0YpEXBJwz0Qo9oyOk3ZBfZDwORN7b7b9Rrcqs%3D%26_dt_no_comment%3D1%26origin%3D11" alt="钉钉群二维码" />
+        </div>
+        <div class="group-row">
+          <span>钉钉群</span>
+          <strong>197440000466</strong>
+        </div>
+        <a class="cta-btn" href="https://qr.dingtalk.com/action/joingroup?code=v1,k1,xvvvsO0YpEXBJwz0Qo9oyOk3ZBfZDwORN7b7b9Rrcqs=&_dt_no_comment=1&origin=11" target="_blank" rel="noreferrer" style="margin-top:20px; width:100%; text-align:center;">一键加群 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>杭州电子科技大学 · 甲壳虫跑团</span>
+  <span>2016 → 2026 · RUN · CREATE · GROW</span>
+</footer>
+
+<script>
+/* 导航 */
+const nav=document.getElementById("nav");
+window.addEventListener("scroll",()=>{
+  nav.classList.toggle("scrolled",window.scrollY>50);
+});
+
+/* 鼠标光标 */
+const cursor=document.getElementById("cursor");
+const cursorRing=document.getElementById("cursorRing");
+const glow=document.getElementById("glow");
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener("mousemove",e=>{
+  mx=e.clientX;
+  my=e.clientY;
+  cursor.style.left=mx+"px";
+  cursor.style.top=my+"px";
+  glow.style.left=mx+"px";
+  glow.style.top=my+"px";
+});
+
+function cursorLoop(){
+  rx+=(mx-rx)*.12;
+  ry+=(my-ry)*.12;
+  cursorRing.style.left=rx+"px";
+  cursorRing.style.top=ry+"px";
+  requestAnimationFrame(cursorLoop);
+}
+cursorLoop();
+
+document.querySelectorAll("a,button,.dept,.activity").forEach(el=>{
+  el.addEventListener("mouseenter",()=>{
+    cursorRing.style.width="55px";
+    cursorRing.style.height="55px";
+  });
+  el.addEventListener("mouseleave",()=>{
+    cursorRing.style.width="36px";
+    cursorRing.style.height="36px";
+  });
+});
+
+/* 滚动动画 */
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("active");
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+/* 数字动画 */
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+
+    const el=entry.target;
+    const target=Number(el.dataset.target);
+    const start=performance.now();
+    const duration=1400;
+
+    function animate(t){
+      const progress=Math.min((t-start)/duration,1);
+      const eased=1-Math.pow(1-progress,3);
+      el.textContent=Math.floor(target*eased);
+      if(progress<1)requestAnimationFrame(animate);
+      else el.textContent=target;
+    }
+
+    requestAnimationFrame(animate);
+    counterObserver.unobserve(el);
+  });
+},{threshold:.65});
+
+document.querySelectorAll(".counter").forEach(el=>counterObserver.observe(el));
+
+/* Hero 视差 */
+const heroTitle=document.querySelector(".hero h1");
+const heroOrb=document.querySelector(".hero-orb");
+
+document.addEventListener("mousemove",e=>{
+  if(window.innerWidth<=820)return;
+  const x=e.clientX/window.innerWidth-.5;
+  const y=e.clientY/window.innerHeight-.5;
+  heroTitle.style.transform=`translate(${x*-7}px,${y*-7}px)`;
+  heroOrb.style.transform=`translate(${x*22}px,${y*22}px)`;
+});
+
+</script>
+</body>
+</html>
